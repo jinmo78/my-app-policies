@@ -29,7 +29,7 @@ export interface AppConfigRaw {
   playStoreUrl?: string;
   serviceUrl?: string;
   /** 지정하면 소개 페이지 대신 serviceUrl로 바로 이동한다. */
-  linkType?: "youtube" | "blog";
+  linkType?: "youtube" | "blog" | "game";
   screenshot?: string;
   operator?: string;
   supportEmail?: string;
