@@ -1,34 +1,19 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import type { Locale } from "@/lib/i18n";
+import { locales, type Locale } from "@/lib/i18n";
 
-type Props = {
-  lang: Locale;
-  labels: { ko: string; en: string };
-};
-
-export default function LanguageSwitcher({ lang, labels }: Props) {
-  const pathname = usePathname() || `/${lang}`;
-  const rest = pathname.replace(/^\/(ko|en)(?=\/|$)/, "") || "";
-
+export default function LanguageSwitcher({ lang, labels }: {lang: Locale; labels: Record<Locale,string>}) {
+  const path = usePathname();
   return (
-    <div className="lang-switcher" aria-label="Language">
-      <a
-        href={`/ko${rest}`}
-        className={`lang-btn${lang === "ko" ? " active" : ""}`}
-        hrefLang="ko"
-      >
-        {labels.ko}
-      </a>
-      <span className="lang-sep">/</span>
-      <a
-        href={`/en${rest}`}
-        className={`lang-btn${lang === "en" ? " active" : ""}`}
-        hrefLang="en"
-      >
-        {labels.en}
-      </a>
+    <div className="languages">
+      <svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" strokeWidth="1.4" aria-hidden="true">
+        <circle cx="10" cy="10" r="8.5"/><ellipse cx="10" cy="10" rx="3.6" ry="8.5"/><path d="M2 10H18"/>
+      </svg>
+      {locales.map(code => <a key={code} hrefLang={code} aria-label={labels[code]}
+        href={path.replace(/^\/(ko|en)/, "/" + code)}
+        onClick={event => {event.currentTarget.hash = window.location.hash;}}
+        aria-current={lang === code ? "page" : undefined}>{code === "ko" ? "KR" : "EN"}</a>)}
     </div>
   );
 }

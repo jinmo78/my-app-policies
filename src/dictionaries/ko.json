@@ -49,10 +49,60 @@
     "back": "{app} 소개로 돌아가기",
     "officialDoc": "{app} 공식 문서",
     "updated": "최종 수정일: {date}",
-    "metaDesc": "{app}의 공식 {type} 페이지입니다. 최신 업데이트 및 세부 규정을 제공합니다."
+    "metaDesc": "{app}의 공식 {type} 페이지입니다. 최신 업데이트 및 세부 규정을 제공합니다.",
+    "effective": "시행일 {date}"
   },
   "lang": {
     "ko": "한국어",
     "en": "English"
+  },
+  "site": {
+    "menu": "메뉴",
+    "skip": "본문으로 이동",
+    "nav": {
+      "home": "Home",
+      "projects": "Projects",
+      "content": "Content",
+      "about": "About"
+    },
+    "role": "Independent Developer · Indie Maker · AI Builder",
+    "title": [
+      "Building ideas",
+      "into digital",
+      "experiences."
+    ],
+    "intro": "생각을 아이디어로, 아이디어를 실제 서비스로.",
+    "bio": "웹과 앱, 게임, AI를 활용해 직접 만들고 실험하는 독립 개발자 John.k입니다.",
+    "explore": "Explore Projects",
+    "about": "About Me",
+    "figure": "Fig. 01 / Trefoil",
+    "featured": "Featured Projects",
+    "view": "전체 프로젝트 보기",
+    "all": "All Projects",
+    "filter": "프로젝트 분류",
+    "categories": {
+      "all": "전체",
+      "apps": "Apps",
+      "web": "Web Services",
+      "games": "Games",
+      "tools": "Developer Tools",
+      "experiments": "Experiments"
+    },
+    "channels": "Content Channels",
+    "creative": "Creative Projects",
+    "youtube": "YouTube",
+    "blog": "Blog",
+    "statement": "아이디어를 떠올리는 데서 멈추지 않고, 직접 만들고 실행하며 답을 찾아갑니다.",
+    "stack": [
+      "PHP",
+      "MySQL",
+      "Linux",
+      "Android",
+      "iOS",
+      "Flutter",
+      "JavaScript",
+      "AI-assisted Development"
+    ],
+    "top": "맨 위로"
   }
 }

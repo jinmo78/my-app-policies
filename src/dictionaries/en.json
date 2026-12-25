@@ -49,10 +49,60 @@
     "back": "Back to {app} overview",
     "officialDoc": "{app} official document",
     "updated": "Last updated: {date}",
-    "metaDesc": "Official {type} for {app}."
+    "metaDesc": "Official {type} for {app}.",
+    "effective": "Effective {date}"
   },
   "lang": {
     "ko": "한국어",
     "en": "English"
+  },
+  "site": {
+    "menu": "Menu",
+    "skip": "Skip to content",
+    "nav": {
+      "home": "Home",
+      "projects": "Projects",
+      "content": "Content",
+      "about": "About"
+    },
+    "role": "Independent Developer · Indie Maker · AI Builder",
+    "title": [
+      "Building ideas",
+      "into digital",
+      "experiences."
+    ],
+    "intro": "From thoughts to ideas, from ideas to working products.",
+    "bio": "I’m John.k, an independent developer building and experimenting with websites, apps, games and AI.",
+    "explore": "Explore Projects",
+    "about": "About Me",
+    "figure": "Fig. 01 / Trefoil",
+    "featured": "Featured Projects",
+    "view": "View all projects",
+    "all": "All Projects",
+    "filter": "Filter projects",
+    "categories": {
+      "all": "All",
+      "apps": "Apps",
+      "web": "Web Services",
+      "games": "Games",
+      "tools": "Developer Tools",
+      "experiments": "Experiments"
+    },
+    "channels": "Content Channels",
+    "creative": "Creative Projects",
+    "youtube": "YouTube",
+    "blog": "Blog",
+    "statement": "I work through ideas by building them, testing them and learning from what happens.",
+    "stack": [
+      "PHP",
+      "MySQL",
+      "Linux",
+      "Android",
+      "iOS",
+      "Flutter",
+      "JavaScript",
+      "AI-assisted Development"
+    ],
+    "top": "Back to top"
   }
 }

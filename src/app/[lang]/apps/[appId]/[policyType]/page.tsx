@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     policyType === "privacy" ? dict.policy.privacyTitle : dict.policy.termsTitle;
 
   return {
+    openGraph: { title: `${appName} - ${typeText}`, description: t(dict.policy.metaDesc, { app: appName, type: typeText }) },
     title: `${appName} - ${typeText}`,
     description: t(dict.policy.metaDesc, { app: appName, type: typeText }),
   };
@@ -46,7 +47,7 @@ export default async function PolicyPage({ params }: Props) {
   const lang = langParam as Locale;
   const dict = getDictionary(lang);
   const app = getAppById(appId, lang);
-  if (app?.policies === false) notFound();
+  if (!app || app.policies === false || !["privacy", "terms"].includes(policyType)) notFound();
   const data = await getPolicyContent(appId, policyType, lang);
 
   if (!data) notFound();
@@ -54,8 +55,7 @@ export default async function PolicyPage({ params }: Props) {
   const base = `/${lang}`;
 
   return (
-    <main className="container">
-      <div className="bg-glow" />
+    <main id="main" className="container">
 
       <div className="policy-container">
         <a href={`${base}/apps/${appId}`} className="back-btn">
@@ -64,7 +64,8 @@ export default async function PolicyPage({ params }: Props) {
 
         <div className="policy-meta">
           <span>{t(dict.policy.officialDoc, { app: appName })}</span>
-          <span>{t(dict.policy.updated, { date: data.updatedAt })}</span>
+          {data.updated && <time dateTime={data.updated.iso}>{t(dict.policy.updated, { date: data.updated.label })}</time>}
+          {data.effective && <time dateTime={data.effective.iso}>{t(dict.policy.effective, { date: data.effective.label })}</time>}
         </div>
 
         <article
@@ -73,7 +74,7 @@ export default async function PolicyPage({ params }: Props) {
         />
       </div>
 
-      <div className="bg-glow-secondary" />
+
     </main>
   );
 }

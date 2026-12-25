@@ -1,0 +1,114 @@
+{
+  "en/insquare-privacy.md": {
+    "date": "2026-08-31",
+    "digest": "2808d731830e3daf692b2c84e1a60fb76dbfb1dd3c22ec26a4e5d036aaf2f83c"
+  },
+  "en/insquare-terms.md": {
+    "date": "2026-08-31",
+    "digest": "fd3a1c8f26ff8e9edf97ff760096dc65969250e89e1f2e728b9311dbf72b3a57"
+  },
+  "en/jeongsan-calculator-privacy.md": {
+    "date": "2026-08-22",
+    "digest": "6fc3abc4419d6c6f0763972bb91a0c3fa5bb6f2db4a28ce3c455cd69444ad24d"
+  },
+  "en/jeongsan-calculator-terms.md": {
+    "date": "2026-08-22",
+    "digest": "52bd160d934725d4df986dc80dc1bfc8fafb4b7f0c5ff3b7a426168643bac621"
+  },
+  "en/lumi-privacy.md": {
+    "date": "2026-08-31",
+    "digest": "e9ea90eb906d2ced393f8363947980d2cef532d0126d5b1715bd706c11d57a14"
+  },
+  "en/lumi-terms.md": {
+    "date": "2026-08-31",
+    "digest": "c2939a5d9448724ac0cc4d9d2a75cf49a809c2e555791c66e76ea09c0958cdac"
+  },
+  "en/my-scrap-privacy.md": {
+    "date": "2026-08-31",
+    "digest": "31ebf55882013101df2e80906ec8069d9ed62afee4d18d9120feca99d0dc4807"
+  },
+  "en/my-scrap-terms.md": {
+    "date": "2026-08-31",
+    "digest": "8f46645faef213fe308bbcf3fe9e552cb860b42f3d099d986fbd21833c56328b"
+  },
+  "en/shooter-1941-privacy.md": {
+    "date": "2026-08-22",
+    "digest": "2112da709f4fb1b00cff8e6149bdf899957b4e1d0ced6fcc149b8b4362e6b2ba"
+  },
+  "en/shooter-1941-terms.md": {
+    "date": "2026-08-22",
+    "digest": "04a0eeef477db4b6a1133e1842e091da1489d1ee6c0c5eff875da2048e3f75cd"
+  },
+  "en/stairking-privacy.md": {
+    "date": "2026-09-11",
+    "digest": "5ce4a26eac5f7f1451facd7f44d6271506d153750ca4ae12a90ab416a61a9bb8"
+  },
+  "en/stairking-terms.md": {
+    "date": "2026-09-11",
+    "digest": "b4dbe7499fa315bee5e39198a37a415d81f778ee2b4a53266f9b3f6ecf44d064"
+  },
+  "en/woorimal-dalin-privacy.md": {
+    "date": "2026-08-22",
+    "digest": "b2291ac83d61ca7f1223b05ea97c304f75858b4dd5de122955464eb499e8cf9c"
+  },
+  "en/woorimal-dalin-terms.md": {
+    "date": "2026-08-22",
+    "digest": "05875a4b82940a0ea776315e34ed67b97b814763b8615e22239128b1d818eae4"
+  },
+  "insquare-privacy.md": {
+    "date": "2026-08-31",
+    "digest": "cd1f5d8c401314f24a8593254cf7863088fe05f625ea97651253ea162c086f07"
+  },
+  "insquare-terms.md": {
+    "date": "2026-08-31",
+    "digest": "b1621a313ecc2811ae7f5997f2f6f12343ed44c3b87e9292a5ffa7dd1a1996a6"
+  },
+  "jeongsan-calculator-privacy.md": {
+    "date": "2026-08-22",
+    "digest": "5cd9e7607c5b9383b02d5f013061f269957c80853cc27d8a093ff9279de19b81"
+  },
+  "jeongsan-calculator-terms.md": {
+    "date": "2026-08-22",
+    "digest": "ee6ea1183c519ac0a894bb9204fdda2ee6b04ea53afe4dad96d37db35614667c"
+  },
+  "lumi-privacy.md": {
+    "date": "2026-08-31",
+    "digest": "fbe6b6137a5bac206d398e02fe70a09335d96dc6a124c5cf556d06f1cefb7e35"
+  },
+  "lumi-terms.md": {
+    "date": "2026-08-31",
+    "digest": "cfe43793d88f19a75853c07136b90cb34e3e2ff2508670e971aa19620de931ef"
+  },
+  "my-scrap-privacy.md": {
+    "date": "2026-08-31",
+    "digest": "186001b7886b7eeec7b33ce6adc3cca90a494b41fa833a9afc3b64ff47c77b37"
+  },
+  "my-scrap-terms.md": {
+    "date": "2026-08-31",
+    "digest": "a990da9339edb8a088e3f164f063893b366eb29aa1fdcf258cbd00e5eff531b0"
+  },
+  "shooter-1941-privacy.md": {
+    "date": "2026-08-22",
+    "digest": "56df5f37d82885f51ac250f995baf9732c91485716133902f9d29c66502c0279"
+  },
+  "shooter-1941-terms.md": {
+    "date": "2026-08-22",
+    "digest": "30dfec81a28e453172971ef3e27dda34c82b2fb293a8cf79642c426e0273e5b3"
+  },
+  "stairking-privacy.md": {
+    "date": "2026-09-11",
+    "digest": "68490027a26602fe4f0c3542fb58fafe3680fcc364a3f8a91239048cea189edf"
+  },
+  "stairking-terms.md": {
+    "date": "2026-09-11",
+    "digest": "fc109228ed270b6ed3b0c7ea97060caf5dbeff329b334da9e78cb9a37c435347"
+  },
+  "woorimal-dalin-privacy.md": {
+    "date": "2026-08-22",
+    "digest": "f82d4fd1287e25a4985a8d77a8443720c20d4f421e19f0214b3c20733d45f11f"
+  },
+  "woorimal-dalin-terms.md": {
+    "date": "2026-08-22",
+    "digest": "ddb2a11b6fa52b0519e1ea3745fe2f6f687576a2c1896205e4a5aa9676a14054"
+  }
+}

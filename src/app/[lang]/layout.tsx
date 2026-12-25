@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import { getAllApps, getAppLink } from "@/lib/apps";
+import Footer from "@/components/Footer";
 import { getDictionary } from "@/lib/dictionary";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
+import localFont from "next/font/local";
 import SiteNav from "@/components/SiteNav";
+
+const geist = localFont({
+  src: "../../../node_modules/next/dist/next-devtools/server/font/geist-latin.woff2",
+  weight: "100 900",
+  variable: "--geist",
+});
 
 type Props = {
   children: React.ReactNode;
@@ -21,6 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(langParam)) return {};
   const dict = getDictionary(langParam);
   return {
+    openGraph: { ...dict.meta, siteName: "John.k", locale: langParam === "ko" ? "ko_KR" : "en_US" },
     title: dict.meta.title,
     description: dict.meta.description,
   };
@@ -31,64 +38,13 @@ export default async function LangLayout({ children, params }: Props) {
   if (!isLocale(langParam)) notFound();
   const lang = langParam as Locale;
   const dict = getDictionary(lang);
-  const apps = getAllApps(lang);
-  const base = `/${lang}`;
-
   return (
-    <html lang={lang}>
-      <body>
-        <header className="header">
-          <div className="container header-container">
-            <a href={base} className="logo">
-              <span>🚀</span> John.k
-            </a>
-            <div className="header-right">
-              <SiteNav
-                base={base}
-                homeLabel={dict.nav.home}
-                appsLabel={dict.nav.apps}
-                closeLabel={dict.nav.close}
-                apps={apps.map((app) => ({
-                  id: app.id,
-                  name: app.name,
-                  icon: app.icon,
-                  ...getAppLink(app, base),
-                }))}
-              />
-              <LanguageSwitcher lang={lang} labels={dict.lang} />
-            </div>
-          </div>
-        </header>
-
+    <html lang={lang} className={geist.variable} data-scroll-behavior="smooth">
+      <body id="top">
+        <a className="skip" href="#main">{dict.site.skip}</a>
+        <SiteNav lang={lang} site={dict.site} labels={dict.lang} />
         {children}
-
-        <footer className="footer">
-          <div className="container">
-            <div className="footer-apps">
-              <h4>{dict.footer.apps}</h4>
-              <nav className="footer-app-icons" aria-label={dict.footer.apps}>
-                {apps.map((app) => {
-                  const link = getAppLink(app, base);
-                  return (
-                  <a
-                    key={app.id}
-                    href={link.href}
-                    {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="footer-app-icon"
-                    title={app.name}
-                    aria-label={app.name}
-                  >
-                    <span aria-hidden="true">{app.icon}</span>
-                  </a>
-                  );
-                })}
-              </nav>
-            </div>
-            <div className="footer-bottom">
-              <p>&copy; 2026 John.k. {dict.footer.rights}</p>
-            </div>
-          </div>
-        </footer>
+        <Footer lang={lang} />
       </body>
     </html>
   );
