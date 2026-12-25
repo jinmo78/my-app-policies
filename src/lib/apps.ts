@@ -28,6 +28,8 @@ export interface AppConfigRaw {
   appStoreUrl?: string;
   playStoreUrl?: string;
   serviceUrl?: string;
+  /** 지정하면 소개 페이지 대신 serviceUrl로 바로 이동한다. */
+  linkType?: "youtube" | "blog";
   screenshot?: string;
   operator?: string;
   supportEmail?: string;
@@ -87,6 +89,11 @@ export function getAllApps(locale: Locale = "ko"): AppConfig[] {
       if (!a.released) return 0;
       return releasedRank(a.id) - releasedRank(b.id);
     });
+}
+
+export function getAppLink(app: AppConfig, base: string): { href: string; external: boolean } {
+  if (app.linkType && app.serviceUrl) return { href: app.serviceUrl, external: true };
+  return { href: `${base}/apps/${app.id}`, external: false };
 }
 
 export function getAppById(id: string, locale: Locale = "ko"): AppConfig | undefined {

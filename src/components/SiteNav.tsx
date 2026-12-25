@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 
-type AppLink = { id: string; name: string; icon: string };
+type AppLink = { id: string; name: string; icon: string; href: string; external: boolean };
 
 type Props = {
   base: string;
@@ -14,12 +14,16 @@ type Props = {
   apps: AppLink[];
 };
 
-function AppLinks({ base, apps, currentId }: { base: string; apps: AppLink[]; currentId?: string }) {
+function AppLinks({ apps, currentId }: { apps: AppLink[]; currentId?: string }) {
   return apps.map((app) => {
-    const href = `${base}/apps/${app.id}`;
     const active = currentId === app.id;
     return (
-      <a key={app.id} href={href} className={`nav-menu-item${active ? " active" : ""}`}>
+      <a
+        key={app.id}
+        href={app.href}
+        className={`nav-menu-item${active ? " active" : ""}`}
+        {...(app.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
         <span className="nav-menu-icon" aria-hidden="true">
           {app.icon}
         </span>
@@ -77,7 +81,7 @@ export default function SiteNav({ base, homeLabel, appsLabel, closeLabel, apps }
         <button type="button" className="nav-backdrop" aria-label={closeLabel} onClick={() => setOpen(false)} />
       )}
       <div id={menuId} className="nav-menu">
-        <AppLinks base={base} apps={apps} currentId={current?.id} />
+        <AppLinks apps={apps} currentId={current?.id} />
       </div>
     </>
   );

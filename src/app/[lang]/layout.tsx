@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import { getAllApps } from "@/lib/apps";
+import { getAllApps, getAppLink } from "@/lib/apps";
 import { getDictionary } from "@/lib/dictionary";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -48,7 +48,12 @@ export default async function LangLayout({ children, params }: Props) {
                 homeLabel={dict.nav.home}
                 appsLabel={dict.nav.apps}
                 closeLabel={dict.nav.close}
-                apps={apps.map((app) => ({ id: app.id, name: app.name, icon: app.icon }))}
+                apps={apps.map((app) => ({
+                  id: app.id,
+                  name: app.name,
+                  icon: app.icon,
+                  ...getAppLink(app, base),
+                }))}
               />
               <LanguageSwitcher lang={lang} labels={dict.lang} />
             </div>
@@ -62,17 +67,21 @@ export default async function LangLayout({ children, params }: Props) {
             <div className="footer-apps">
               <h4>{dict.footer.apps}</h4>
               <nav className="footer-app-icons" aria-label={dict.footer.apps}>
-                {apps.map((app) => (
+                {apps.map((app) => {
+                  const link = getAppLink(app, base);
+                  return (
                   <a
                     key={app.id}
-                    href={`${base}/apps/${app.id}`}
+                    href={link.href}
+                    {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="footer-app-icon"
                     title={app.name}
                     aria-label={app.name}
                   >
                     <span aria-hidden="true">{app.icon}</span>
                   </a>
-                ))}
+                  );
+                })}
               </nav>
             </div>
             <div className="footer-bottom">

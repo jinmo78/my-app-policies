@@ -1,4 +1,4 @@
-import { getAllApps } from "@/lib/apps";
+import { getAllApps, getAppLink } from "@/lib/apps";
 import { getDictionary } from "@/lib/dictionary";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { notFound } from "next/navigation";
@@ -34,6 +34,7 @@ export default async function Home({ params }: Props) {
 
       <section className={styles.grid}>
         {apps.map((app) => {
+          const link = getAppLink(app, base);
           const glowStyleClass =
             (styles as Record<string, string>)[app.glowClass] || styles.app1Glow;
           return (
@@ -65,10 +66,11 @@ export default async function Home({ params }: Props) {
 
               <div className={styles.cardFooter}>
                 <a
-                  href={`${base}/apps/${app.id}`}
+                  href={link.href}
+                  {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className={`${styles.btn} ${styles.btnPrimary}`}
                 >
-                  {dict.home.learnMore}
+                  {app.linkType ? dict.home[app.linkType] : dict.home.learnMore}
                 </a>
               </div>
 
