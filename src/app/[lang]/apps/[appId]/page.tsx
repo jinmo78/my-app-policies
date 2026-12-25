@@ -1,7 +1,12 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Metadata } from "next";
+import ProjectArt from "@/components/ProjectArt";
+import StatusTag from "@/components/StatusTag";
 import { getAllApps, getAppById } from "@/lib/apps";
-import { getDictionary } from "@/lib/dictionary";
+import { getCategory, getNavKey, getPlatforms, getShots } from "@/lib/catalog";
+import { getDictionary, t } from "@/lib/dictionary";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
 import styles from "./page.module.css";
 
@@ -42,122 +47,110 @@ export default async function AppPage({ params }: Props) {
 
   if (!app) notFound();
 
+  const shots = getShots(app.id);
+  const wide = shots.some((shot) => shot.width > shot.height);
+  const links = [
+    app.serviceUrl && { href: app.serviceUrl, label: dict.app.serviceBtn },
+    app.appStoreUrl && { href: app.appStoreUrl, label: dict.app.appStore },
+    app.playStoreUrl && { href: app.playStoreUrl, label: dict.app.playStore },
+  ].filter((link): link is { href: string; label: string } => Boolean(link));
+
   return (
-    <main className="container">
-      <div className="bg-glow" />
-      <div className={styles.container}>
-        <section className={styles.hero}>
-          <div className={styles.icon}>{app.icon}</div>
-          <h1 className={styles.appName}>{app.name}</h1>
-          <span className={styles.slogan}>{app.slogan}</span>
+    <main id="main" className="container">
+      <Link href={`${base}#${getNavKey(app)}`} className="back-link">
+        {dict.site.backToAll}
+      </Link>
+
+      <section className={`${styles.hero} ${wide ? styles.heroWide : ""}`}>
+        <div className={styles.intro}>
+          <p className={styles.meta}>
+            <StatusTag app={app} dict={dict} />
+            <span>{[dict.site.categories[getCategory(app)], ...getPlatforms(app)].join(" · ")}</span>
+          </p>
+          <h1>{app.name}</h1>
+          <p className={styles.slogan}>{app.slogan}</p>
           <p className={styles.desc}>{app.desc}</p>
-          {app.screenshot && app.serviceUrl && (
-            <a
-              href={app.serviceUrl}
-              className={styles.previewLink}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src={app.screenshot}
-                alt={dict.app.previewAlt.replace("{name}", app.name)}
-                className={styles.preview}
+          {links.length > 0 && (
+            <div className={styles.actions}>
+              {links.map((link, index) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={index === 0 ? "btn btn-primary" : "btn"}
+                >
+                  {link.label}
+                  <span className="sr-only"> ({dict.site.newTab})</span>
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className={styles.shots} data-count={shots.length}>
+          {shots.length > 0 ? (
+            shots.map((shot, index) => (
+              <Image
+                key={shot.src}
+                src={shot.src}
+                width={shot.width}
+                height={shot.height}
+                sizes={wide ? "(max-width: 860px) 92vw, 1136px" : "(max-width: 860px) 50vw, 280px"}
+                loading={index === 0 ? "eager" : "lazy"}
+                alt={t(dict.app.previewAlt, { name: app.name })}
               />
-            </a>
+            ))
+          ) : (
+            <ProjectArt id={app.id} icon={app.icon} />
           )}
-          {(app.appStoreUrl || app.playStoreUrl || app.serviceUrl) && (
-            <div className={styles.downloadStore}>
-              {app.serviceUrl && (
-                <a
-                  href={app.serviceUrl}
-                  className={styles.storeBtn}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  🌐 {dict.app.serviceBtn}
-                </a>
-              )}
-              {app.appStoreUrl && (
-                <a
-                  href={app.appStoreUrl}
-                  className={styles.storeBtn}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  🍎 {dict.app.appStore}
-                </a>
-              )}
-              {app.playStoreUrl && (
-                <a
-                  href={app.playStoreUrl}
-                  className={styles.storeBtn}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  🤖 {dict.app.playStore}
-                </a>
-              )}
-            </div>
-          )}
-        </section>
+        </div>
+      </section>
 
-        <section className={styles.featuresSection}>
-          <h2 className={styles.sectionTitle}>{dict.app.featuresTitle}</h2>
-          <div className={styles.features}>
-            {app.features.map((feature, idx) => (
-              <div key={idx} className={styles.featureCard}>
-                <h3 className={styles.featureTitle}>{feature.title}</h3>
-                <p className={styles.featureDesc}>{feature.desc}</p>
-              </div>
-            ))}
+      <section className={styles.block}>
+        <h2>{dict.app.featuresTitle}</h2>
+        <dl className={styles.features}>
+          {app.features.map((feature) => (
+            <div key={feature.title}>
+              <dt>{feature.title}</dt>
+              <dd>{feature.desc}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {app.policies !== false && (
+        <section className={styles.block}>
+          <h2>{dict.app.policyTitle}</h2>
+          <div>
+            <p className={styles.note}>{dict.app.policyDesc}</p>
+            <div className={styles.policyLinks}>
+              <Link href={`${base}/apps/${app.id}/privacy`}>{dict.app.privacyBtn}</Link>
+              <Link href={`${base}/apps/${app.id}/terms`}>{dict.app.termsBtn}</Link>
+            </div>
           </div>
         </section>
+      )}
 
-        {(app.operator || app.supportEmail) && (
-          <section className={styles.supportSection}>
-            <h2 className={styles.sectionTitle}>{dict.app.supportTitle}</h2>
-            <div className={styles.supportCard}>
-              {app.operator && (
-                <p>
-                  <strong>{dict.app.operatorLabel}</strong>
-                  {app.operator}
-                </p>
-              )}
-              {app.supportEmail && (
-                <p>
-                  <strong>{dict.app.emailLabel}</strong>
-                  <a href={`mailto:${app.supportEmail}`}>{app.supportEmail}</a>
-                </p>
-              )}
-              {app.ageNote && (
-                <p className={styles.supportAge}>{app.ageNote}</p>
-              )}
-            </div>
-          </section>
-        )}
-
-        {app.policies !== false && (
-        <section className={styles.policySection}>
-          <h3>{dict.app.policyTitle}</h3>
-          <p>{dict.app.policyDesc}</p>
-          <div className={styles.policyLinks}>
-            <a
-              href={`${base}/apps/${app.id}/privacy`}
-              className={`${styles.policyBtn} ${styles.storeBtn}`}
-            >
-              {dict.app.privacyBtn}
-            </a>
-            <a
-              href={`${base}/apps/${app.id}/terms`}
-              className={`${styles.policyBtn} ${styles.storeBtn}`}
-              style={{ backgroundColor: "var(--primary)", borderColor: "var(--primary)" }}
-            >
-              {dict.app.termsBtn}
-            </a>
+      {(app.operator || app.supportEmail) && (
+        <section className={styles.block}>
+          <h2>{dict.app.supportTitle}</h2>
+          <div className={styles.support}>
+            {app.operator && (
+              <p>
+                <span>{dict.app.operatorLabel}</span>
+                {app.operator}
+              </p>
+            )}
+            {app.supportEmail && (
+              <p>
+                <span>{dict.app.emailLabel}</span>
+                <a href={`mailto:${app.supportEmail}`}>{app.supportEmail}</a>
+              </p>
+            )}
+            {app.ageNote && <p className={styles.note}>{app.ageNote}</p>}
           </div>
         </section>
-        )}
-      </div>
+      )}
     </main>
   );
 }

@@ -5,30 +5,28 @@ import type { Locale } from "@/lib/i18n";
 
 type Props = {
   lang: Locale;
-  labels: { ko: string; en: string };
+  label: string;
+  names: { ko: string; en: string };
 };
 
-export default function LanguageSwitcher({ lang, labels }: Props) {
+export default function LanguageSwitcher({ lang, label, names }: Props) {
   const pathname = usePathname() || `/${lang}`;
-  const rest = pathname.replace(/^\/(ko|en)(?=\/|$)/, "") || "";
+  const rest = pathname.replace(/^\/(ko|en)(?=\/|$)/, "");
 
   return (
-    <div className="lang-switcher" aria-label="Language">
-      <a
-        href={`/ko${rest}`}
-        className={`lang-btn${lang === "ko" ? " active" : ""}`}
-        hrefLang="ko"
-      >
-        {labels.ko}
-      </a>
-      <span className="lang-sep">/</span>
-      <a
-        href={`/en${rest}`}
-        className={`lang-btn${lang === "en" ? " active" : ""}`}
-        hrefLang="en"
-      >
-        {labels.en}
-      </a>
+    <div className="lang" role="group" aria-label={label}>
+      {(["ko", "en"] as const).map((code) => (
+        <a
+          key={code}
+          href={`/${code}${rest}`}
+          hrefLang={code}
+          lang={code}
+          aria-label={names[code]}
+          aria-current={lang === code ? "true" : undefined}
+        >
+          {code === "ko" ? "KR" : "EN"}
+        </a>
+      ))}
     </div>
   );
 }

@@ -1,0 +1,893 @@
+/* 첫 화면 */
+.hero {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: min(calc(100svh - var(--header)), 60rem);
+  padding-block: clamp(1.5rem, 4vh, 3.5rem) clamp(2rem, 5vh, 3.5rem);
+}
+
+.heroTitle {
+  /* 가장 긴 줄이 어느 폭에서도 화면을 꽉 채우고 잘리지 않는 크기 */
+  font-size: 11cqi;
+  font-weight: 700;
+  font-stretch: 114%;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-wrap: nowrap;
+}
+
+.heroMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.heroMask > span {
+  display: block;
+}
+
+.line {
+  position: relative;
+  margin-block: clamp(2.5rem, 5vh, 4rem) 2.5rem;
+}
+
+.line svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.stroke,
+.detail {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line span {
+  position: absolute;
+  top: 100%;
+  margin-top: -0.35rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.heroFoot {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 1.5rem 3rem;
+  align-items: end;
+  margin-top: 1.5rem;
+}
+
+.heroLead {
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: pre-line;
+}
+
+.heroBody {
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* 공통 구역 */
+.section {
+  padding-top: clamp(5rem, 11vw, 10rem);
+}
+
+.sectionHead {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 32rem);
+  gap: 1rem 3rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.sectionHead > p {
+  color: var(--muted);
+}
+
+.sectionTitle {
+  font-size: clamp(2rem, 4.6vw, 3.75rem);
+  letter-spacing: -0.035em;
+}
+
+.section > .sectionTitle {
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* 대표 프로젝트 */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.25rem;
+}
+
+.feature {
+  --tone: #ece3d6;
+  --ink: #1d1712;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--tone);
+  color: var(--ink);
+}
+
+.feature[data-id="lumi"] {
+  --tone: #e9d5bf;
+  grid-column: span 7;
+  min-height: 39rem;
+}
+
+.feature[data-id="insquare"] {
+  --tone: #cfe3de;
+  --ink: #10201d;
+  grid-column: span 5;
+  flex-direction: column;
+}
+
+.feature[data-id="my-scrap"] {
+  --tone: #1c4a3a;
+  --ink: #eef6f0;
+  grid-column: span 5;
+  flex-direction: column;
+}
+
+.feature[data-id="woorimal-dalin"] {
+  --tone: #4a25b8;
+  --ink: #f5f1ff;
+  grid-column: span 7;
+  min-height: 32rem;
+}
+
+.featureText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 1 46%;
+  padding: clamp(1.5rem, 2.6vw, 2.5rem);
+}
+
+.feature h3 {
+  margin: 1.25rem 0 0.75rem;
+  font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+  letter-spacing: -0.04em;
+}
+
+.featureSlogan {
+  max-width: 22rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.featureLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: 0.8125rem;
+}
+
+.feature :global(.status-released)::before {
+  border-color: currentColor;
+  background: currentColor;
+}
+
+.featureShots {
+  position: relative;
+  flex: 1 1 54%;
+  min-height: 22rem;
+}
+
+.featureShots img {
+  position: absolute;
+  width: 15rem;
+  border-radius: 20px;
+  box-shadow: 0 24px 50px -18px rgba(10, 15, 12, 0.55);
+  transition: transform 0.7s var(--ease);
+}
+
+.feature[data-id="lumi"] img:nth-child(1) {
+  top: 3rem;
+  right: 2.25rem;
+  z-index: 1;
+  width: 16.5rem;
+}
+
+.feature[data-id="lumi"] img:nth-child(2) {
+  top: 18rem;
+  right: 15rem;
+  width: 14rem;
+}
+
+.feature[data-id="insquare"] img:nth-child(1),
+.feature[data-id="my-scrap"] img:nth-child(1) {
+  top: 0.5rem;
+  left: 2.5rem;
+  z-index: 1;
+}
+
+.feature[data-id="insquare"] img:nth-child(2),
+.feature[data-id="my-scrap"] img:nth-child(2) {
+  top: 4.5rem;
+  left: 14.5rem;
+}
+
+.feature[data-id="woorimal-dalin"] img {
+  top: 3rem;
+  right: 3rem;
+  width: 17rem;
+}
+
+@media (hover: hover) {
+  .feature:hover img:nth-child(1) {
+    transform: translateY(-0.9rem) scale(1.02);
+  }
+
+  .feature:hover img:nth-child(2) {
+    transform: translateY(0.5rem);
+  }
+}
+
+/* 분류 이동 */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.chips a {
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.925rem;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.chips span {
+  margin-left: 0.25rem;
+  color: var(--muted);
+}
+
+.chips a:hover,
+.chips a:hover span {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* 목록 */
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: 1.5rem 3rem;
+}
+
+.group + .group {
+  margin-top: clamp(4rem, 7vw, 6rem);
+}
+
+.groupHead {
+  position: sticky;
+  top: calc(var(--header) + 1.5rem);
+  align-self: start;
+}
+
+.groupHead h3 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.groupHead p {
+  max-width: 17rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.thumb {
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  border-radius: 10px;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s var(--ease);
+}
+
+.rowText h4 {
+  font-size: 1.3rem;
+  transition: color 0.2s;
+}
+
+.rowText p {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.rowSide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .row:hover h4 {
+    color: var(--lime);
+  }
+
+  .row:hover .thumb img,
+  .game:hover .poster > * {
+    transform: scale(1.06);
+  }
+}
+
+/* 게임 */
+.games {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2.5rem 1.25rem;
+}
+
+.game {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  grid-column: span 4;
+}
+
+.game:nth-child(1) {
+  grid-column: span 7;
+  grid-row: span 2;
+}
+
+.game:nth-child(2),
+.game:nth-child(3),
+.game:nth-child(5) {
+  grid-column: span 5;
+}
+
+.game:nth-child(6) {
+  grid-column: span 3;
+}
+
+.poster {
+  overflow: hidden;
+  height: 20rem;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.game:nth-child(1) .poster {
+  flex: 1;
+  height: auto;
+  min-height: 30rem;
+}
+
+.poster > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+
+.game:nth-child(1) .poster {
+  position: relative;
+}
+
+.game:nth-child(1) .poster > * {
+  position: absolute;
+  inset: 0;
+}
+
+.game:nth-child(4) .poster > * {
+  object-position: top;
+}
+
+.gameText {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 1rem;
+  align-items: baseline;
+  padding-top: 0.9rem;
+}
+
+.gameText h3 {
+  font-size: 1.35rem;
+}
+
+.gameText p,
+.gameText :global(.status) {
+  font-size: 0.925rem;
+  color: var(--muted);
+}
+
+.gameText :global(.status) {
+  font-size: 0.8125rem;
+}
+
+.gameText > :nth-child(even) {
+  justify-self: end;
+}
+
+/* 콘텐츠: 어두운 화면 사이의 밝은 지면 */
+.paper {
+  --lime: #4f6d00;
+  --line: rgba(20, 25, 26, 0.2);
+  --muted: var(--paper-muted);
+  margin-top: clamp(5rem, 11vw, 10rem);
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.kind {
+  margin: clamp(3rem, 6vw, 5rem) 0 1.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--paper-ink);
+  font-size: 1.125rem;
+}
+
+.sectionHead + .kind {
+  margin-top: 0;
+}
+
+.channels {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 2rem 1.25rem;
+}
+
+.channel {
+  position: relative;
+}
+
+.videos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.videos img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: filter 0.4s;
+}
+
+.videos img:first-child {
+  grid-column: 1 / -1;
+}
+
+/* 세로 쇼츠 채널은 세 편을 나란히 둔다. */
+.channel[data-id="night-margin"] .videos {
+  grid-template-columns: repeat(3, 1fr);
+  height: 25.5rem;
+}
+
+.channel[data-id="night-margin"] .videos img {
+  grid-column: auto;
+  aspect-ratio: auto;
+}
+
+.channelText {
+  display: flex;
+  gap: 1rem;
+  padding-top: 1.1rem;
+}
+
+.avatar {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+}
+
+.channel h4 {
+  font-size: 1.5rem;
+}
+
+.channelText p {
+  color: var(--muted);
+}
+
+.blogs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.blog {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8.5rem;
+  gap: 1.5rem;
+}
+
+.blog + .blog {
+  margin-left: 2rem;
+  padding-left: 2rem;
+  border-left: 1px solid var(--line);
+}
+
+.blog h4 {
+  margin-bottom: 0.9rem;
+  font-size: clamp(1.6rem, 2.8vw, 2.35rem);
+  letter-spacing: -0.035em;
+}
+
+.blog p {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+.blog img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.music {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.music .videos {
+  order: 2;
+  grid-template-columns: 2fr 1fr;
+}
+
+.music .videos img:first-child {
+  grid-column: auto;
+  grid-row: span 2;
+}
+
+.music .channelText {
+  flex-direction: column;
+  padding: 0;
+}
+
+.music .avatar {
+  width: 9rem;
+  height: 9rem;
+}
+
+.music h4 {
+  font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+}
+
+@media (hover: hover) {
+  .videos:hover img,
+  .channel:hover .videos img {
+    filter: brightness(1.12);
+  }
+
+  .channel:hover h4,
+  .blog:hover h4 {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* 소개 */
+.about {
+  padding-top: clamp(5rem, 11vw, 10rem);
+}
+
+.aboutTitle {
+  max-width: 22em;
+  font-size: clamp(1.9rem, 4.6vw, 3.9rem);
+  line-height: 1.28;
+  letter-spacing: -0.04em;
+}
+
+.roles {
+  margin-top: 1.75rem;
+  color: var(--muted);
+}
+
+.activities {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 3rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.activities > div {
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.activities dt {
+  margin-bottom: 0.4rem;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.activities dd {
+  color: var(--muted);
+}
+
+.activities .skills {
+  margin-top: 0.9rem;
+  font-weight: 600;
+  color: var(--lime);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  align-items: baseline;
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.contact span {
+  color: var(--muted);
+}
+
+.contact a {
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 3.6vw, 3rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.2em;
+}
+
+.contact a:hover {
+  color: var(--lime);
+}
+
+@media (max-width: 1100px) {
+  .feature[data-id] {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .featureText {
+    flex: none;
+  }
+
+  .featureShots {
+    flex: none;
+    height: 26rem;
+  }
+
+  .feature[data-id] img:nth-child(1) {
+    top: 0.5rem;
+    right: auto;
+    left: 2rem;
+    width: 14rem;
+  }
+
+  .feature[data-id] img:nth-child(2) {
+    top: 4.5rem;
+    right: auto;
+    left: 13.5rem;
+    width: 14rem;
+  }
+
+  .heroFoot {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero {
+    min-height: 0;
+    padding-top: 2.5rem;
+  }
+
+  .stroke,
+  .detail {
+    stroke-width: 5;
+  }
+
+  .line {
+    margin-block: 3rem 2rem;
+  }
+
+  .line span {
+    margin-top: 0.2rem;
+    font-size: 0.8125rem;
+  }
+
+  .heroFoot,
+  .sectionHead,
+  .group,
+  .channels,
+  .blogs,
+  .music,
+  .activities {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroBody {
+    white-space: normal;
+  }
+
+  .bento,
+  .games {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feature[data-id],
+  .game:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .featureShots {
+    height: 21rem;
+    min-height: 0;
+  }
+
+  .feature[data-id] img:nth-child(1) {
+    left: 1.5rem;
+    width: min(12rem, 46vw);
+  }
+
+  .feature[data-id] img:nth-child(2) {
+    left: min(12.5rem, 49vw);
+    width: min(12rem, 46vw);
+  }
+
+  .groupHead {
+    position: static;
+  }
+
+  .groupHead p {
+    max-width: none;
+  }
+
+  .row {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    align-items: start;
+  }
+
+  .thumb {
+    grid-row: span 2;
+    aspect-ratio: 1;
+  }
+
+  .rowText h4 {
+    font-size: 1.15rem;
+  }
+
+  .rowSide {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .game:nth-child(n) .poster {
+    flex: none;
+    height: 15rem;
+    min-height: 0;
+  }
+
+  .game:nth-child(1) .poster {
+    height: 24rem;
+  }
+
+  .channel[data-id="night-margin"] .videos {
+    height: 13.5rem;
+  }
+
+  .music .videos {
+    order: 0;
+  }
+
+  .blog {
+    grid-template-columns: minmax(0, 1fr) 5.5rem;
+    gap: 1rem;
+  }
+
+  .blog + .blog {
+    margin: 1.75rem 0 0;
+    padding: 1.75rem 0 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroMask > span {
+    animation: rise 0.9s var(--ease) both;
+  }
+
+  .heroMask:nth-child(2) > span {
+    animation-delay: 0.08s;
+  }
+
+  .heroMask:nth-child(3) > span {
+    animation-delay: 0.16s;
+  }
+
+  .stroke {
+    stroke-dasharray: 1;
+    animation: draw 2.8s 0.35s cubic-bezier(0.45, 0.1, 0.3, 1) both;
+  }
+
+  .detail,
+  .line span {
+    animation: appear 0.6s 2.4s both;
+  }
+
+  .line span:first-of-type {
+    animation-delay: 0.9s;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

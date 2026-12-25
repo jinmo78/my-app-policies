@@ -1,5 +1,6 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Metadata } from "next";
 import { getPolicyContent } from "@/lib/markdown";
 import { getAllApps, getAppById } from "@/lib/apps";
 import { getDictionary, t } from "@/lib/dictionary";
@@ -53,27 +54,46 @@ export default async function PolicyPage({ params }: Props) {
   const appName = app ? app.name : appId;
   const base = `/${lang}`;
 
+  const toc = (
+    <ol>
+      {data.headings.map((heading) => (
+        <li key={heading.id}>
+          <a href={`#${heading.id}`}>{heading.text}</a>
+        </li>
+      ))}
+    </ol>
+  );
+
   return (
-    <main className="container">
-      <div className="bg-glow" />
+    <main id="main" className="container">
+      <Link href={`${base}/apps/${appId}`} className="back-link">
+        {t(dict.policy.back, { app: appName })}
+      </Link>
 
-      <div className="policy-container">
-        <a href={`${base}/apps/${appId}`} className="back-btn">
-          <span>&larr;</span> {t(dict.policy.back, { app: appName })}
-        </a>
-
-        <div className="policy-meta">
-          <span>{t(dict.policy.officialDoc, { app: appName })}</span>
-          <span>{t(dict.policy.updated, { date: data.updatedAt })}</span>
-        </div>
-
-        <article
-          className="prose"
-          dangerouslySetInnerHTML={{ __html: data.contentHtml }}
-        />
+      <div className="policy">
+        <aside className="policy-side">
+          <p>{t(dict.policy.officialDoc, { app: appName })}</p>
+          {data.date && (
+            <p>
+              <time dateTime={data.date.iso}>
+                {t(dict.policy[data.date.kind], { date: data.date.text })}
+              </time>
+            </p>
+          )}
+          {data.headings.length > 1 && (
+            <>
+              <nav className="toc" aria-label={dict.site.toc}>
+                {toc}
+              </nav>
+              <details className="toc-mobile">
+                <summary>{dict.site.toc}</summary>
+                {toc}
+              </details>
+            </>
+          )}
+        </aside>
+        <article className="prose" dangerouslySetInnerHTML={{ __html: data.contentHtml }} />
       </div>
-
-      <div className="bg-glow-secondary" />
     </main>
   );
 }

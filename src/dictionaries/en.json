@@ -49,10 +49,103 @@
     "back": "Back to {app} overview",
     "officialDoc": "{app} official document",
     "updated": "Last updated: {date}",
+    "effective": "Effective: {date}",
     "metaDesc": "Official {type} for {app}."
   },
   "lang": {
     "ko": "한국어",
     "en": "English"
+  },
+  "site": {
+    "skip": "Skip to content",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "navLabel": "Main menu",
+    "langLabel": "Choose language",
+    "newTab": "opens in a new tab",
+    "nav": {
+      "home": "Home",
+      "apps": "Apps & Web",
+      "games": "Games",
+      "content": "Content",
+      "about": "About"
+    },
+    "heroLead": "From a thought to an idea,\nfrom an idea to a real service.",
+    "heroBody": "I’m John.k, an independent developer who builds\nand experiments with web, apps, games, and AI.",
+    "explore": "Explore Projects",
+    "aboutMe": "About Me",
+    "line": {
+      "idea": "Thought",
+      "app": "App",
+      "web": "Web",
+      "game": "Game"
+    },
+    "featured": "Featured projects",
+    "index": "Everything I’ve made",
+    "indexLabel": "Jump to a category",
+    "all": "All",
+    "categories": {
+      "apps": "Apps",
+      "web": "Web Services",
+      "games": "Games",
+      "tools": "Developer Tools & Experiments"
+    },
+    "categoryNotes": {
+      "apps": "Mobile apps made for everyday use.",
+      "web": "Everyday tools and business systems that run in the browser.",
+      "games": "From web games with no install to mobile games.",
+      "tools": "Using AI to experiment with making articles, videos, and music."
+    },
+    "details": "Details",
+    "appsTitle": "Apps & web services",
+    "content": "Content & channels",
+    "contentNote": "I write, make videos, and release songs with tools I built myself.",
+    "channelTypes": {
+      "youtube": "YouTube",
+      "blog": "Blog",
+      "other": "Other Creative Projects"
+    },
+    "aboutTitle": "I don’t stop at having an idea. I build it, run it, and find the answer along the way.",
+    "activities": [
+      {
+        "title": "I build apps and ship them to the stores",
+        "desc": "From the first screen to release, I do the work myself.",
+        "skills": [
+          "Flutter",
+          "Android",
+          "iOS"
+        ]
+      },
+      {
+        "title": "I look after the server side",
+        "desc": "I also store the data and keep the service running.",
+        "skills": [
+          "PHP",
+          "MySQL",
+          "Linux"
+        ]
+      },
+      {
+        "title": "I treat the browser as a playground",
+        "desc": "Tools and games that work as soon as you open the link.",
+        "skills": [
+          "JavaScript"
+        ]
+      },
+      {
+        "title": "I build with AI",
+        "desc": "AI is one of my tools for code, writing, video, and music.",
+        "skills": [
+          "AI-assisted Development"
+        ]
+      }
+    ],
+    "contact": "Contact",
+    "backToAll": "All projects",
+    "category": "Category",
+    "status": "Status",
+    "toc": "Contents",
+    "screenAlt": "{name} screen",
+    "footerSections": "Explore"
   }
 }

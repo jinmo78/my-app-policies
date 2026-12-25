@@ -1,8 +1,15 @@
-import { getAllApps, getAppLink } from "@/lib/apps";
-import { getDictionary } from "@/lib/dictionary";
-import { isLocale, locales, type Locale } from "@/lib/i18n";
 import { notFound } from "next/navigation";
-import styles from "./page.module.css";
+import About from "@/components/home/About";
+import Channels from "@/components/home/Channels";
+import Featured from "@/components/home/Featured";
+import Games from "@/components/home/Games";
+import Hero from "@/components/home/Hero";
+import ProjectRows from "@/components/home/ProjectRows";
+import styles from "@/components/home/home.module.css";
+import { getAllApps } from "@/lib/apps";
+import { categories, getCategory, type Category } from "@/lib/catalog";
+import { getDictionary } from "@/lib/dictionary";
+import { isLocale, locales } from "@/lib/i18n";
 
 type Props = {
   params: Promise<{ lang: string }>;
@@ -13,84 +20,43 @@ export async function generateStaticParams() {
 }
 
 export default async function Home({ params }: Props) {
-  const { lang: langParam } = await params;
-  if (!isLocale(langParam)) notFound();
-  const lang = langParam as Locale;
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
   const dict = getDictionary(lang);
   const apps = getAllApps(lang);
   const base = `/${lang}`;
+  const inCategory = (category: Category) => apps.filter((app) => getCategory(app) === category);
+  const shared = { base, dict };
 
   return (
-    <main className="container">
-      <div className="bg-glow" />
+    <main id="main">
+      <Hero dict={dict} />
+      <Featured apps={apps} {...shared} />
 
-      <section className={styles.hero}>
-        <h1 className={styles.title}>
-          {dict.home.titleBefore}{" "}
-          <span className={styles.gradientText}>{dict.home.titleHighlight}</span>
-        </h1>
-        <p className={styles.description}>{dict.home.description}</p>
+      <section id="apps" data-nav="apps" className={`container ${styles.section}`}>
+        <div className={styles.sectionHead}>
+          <h2 className={styles.sectionTitle}>{dict.site.index}</h2>
+          <p>{dict.home.description}</p>
+        </div>
+        <nav className={styles.chips} aria-label={dict.site.indexLabel}>
+          {categories.map((category) => (
+            <a key={category} href={category === "games" ? "#games" : `#list-${category}`}>
+              {dict.site.categories[category]} <span>{inCategory(category).length}</span>
+            </a>
+          ))}
+        </nav>
+        <ProjectRows category="apps" apps={inCategory("apps")} {...shared} />
+        <ProjectRows category="web" apps={inCategory("web")} {...shared} />
       </section>
 
-      <section className={styles.grid}>
-        {apps.map((app) => {
-          const link = getAppLink(app, base);
-          const glowStyleClass =
-            (styles as Record<string, string>)[app.glowClass] || styles.app1Glow;
-          return (
-            <div key={app.id} className={styles.card}>
-              <div className={`${styles.cardGlow} ${glowStyleClass}`} />
+      <Games apps={inCategory("games")} {...shared} />
 
-              <div className={styles.cardHeader}>
-                <div className={styles.icon}>{app.icon}</div>
-                <div>
-                  <div className={styles.nameRow}>
-                    <h2 className={styles.appName}>{app.name}</h2>
-                    <span
-                      className={
-                        app.released ? styles.tagReleased : styles.tagComing
-                      }
-                    >
-                      {app.released
-                        ? dict.home.released
-                        : app.private
-                          ? dict.home.private
-                          : dict.home.comingSoon}
-                    </span>
-                  </div>
-                  <span className={styles.appSlogan}>{app.slogan}</span>
-                </div>
-              </div>
-
-              <p className={styles.cardBody}>{app.desc}</p>
-
-              <div className={styles.cardFooter}>
-                <a
-                  href={link.href}
-                  {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className={`${styles.btn} ${styles.btnPrimary}`}
-                >
-                  {app.linkType ? dict.home[app.linkType] : dict.home.learnMore}
-                </a>
-              </div>
-
-              {app.policies !== false && (
-                <div className={styles.policies}>
-                  <a href={`${base}/apps/${app.id}/privacy`} className={styles.policyLink}>
-                    {dict.home.privacy}
-                  </a>
-                  <span>&bull;</span>
-                  <a href={`${base}/apps/${app.id}/terms`} className={styles.policyLink}>
-                    {dict.home.terms}
-                  </a>
-                </div>
-              )}
-            </div>
-          );
-        })}
+      <section data-nav="content" className={`container ${styles.section}`}>
+        <ProjectRows category="tools" apps={inCategory("tools")} {...shared} />
       </section>
 
-      <div className="bg-glow-secondary" />
+      <Channels apps={apps} {...shared} />
+      <About dict={dict} email={apps.find((app) => app.supportEmail)?.supportEmail} />
     </main>
   );
 }

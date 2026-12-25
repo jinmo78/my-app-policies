@@ -49,10 +49,103 @@
     "back": "{app} 소개로 돌아가기",
     "officialDoc": "{app} 공식 문서",
     "updated": "최종 수정일: {date}",
+    "effective": "시행일: {date}",
     "metaDesc": "{app}의 공식 {type} 페이지입니다. 최신 업데이트 및 세부 규정을 제공합니다."
   },
   "lang": {
     "ko": "한국어",
     "en": "English"
+  },
+  "site": {
+    "skip": "본문으로 이동",
+    "menuOpen": "메뉴 열기",
+    "menuClose": "메뉴 닫기",
+    "navLabel": "주요 메뉴",
+    "langLabel": "언어 선택",
+    "newTab": "새 탭에서 열림",
+    "nav": {
+      "home": "Home",
+      "apps": "Apps & Web",
+      "games": "Games",
+      "content": "Content",
+      "about": "About"
+    },
+    "heroLead": "생각을 아이디어로,\n아이디어를 실제 서비스로.",
+    "heroBody": "웹과 앱, 게임, AI를 활용해\n직접 만들고 실험하는 독립 개발자 John.k입니다.",
+    "explore": "Explore Projects",
+    "aboutMe": "About Me",
+    "line": {
+      "idea": "생각",
+      "app": "앱",
+      "web": "웹",
+      "game": "게임"
+    },
+    "featured": "대표 프로젝트",
+    "index": "만든 것 모두 보기",
+    "indexLabel": "분류별로 이동",
+    "all": "전체",
+    "categories": {
+      "apps": "앱",
+      "web": "웹서비스",
+      "games": "게임",
+      "tools": "개발 도구와 실험"
+    },
+    "categoryNotes": {
+      "apps": "휴대폰에서 매일 쓰는 앱을 만듭니다.",
+      "web": "브라우저에서 바로 열리는 생활 도구와 업무 시스템입니다.",
+      "games": "설치 없이 하는 웹게임부터 모바일 게임까지 있습니다.",
+      "tools": "글과 영상, 음악을 만드는 과정을 AI로 실험합니다."
+    },
+    "details": "소개",
+    "appsTitle": "앱과 웹서비스",
+    "content": "콘텐츠와 채널",
+    "contentNote": "직접 만든 도구로 글을 쓰고, 영상을 만들고, 노래를 올립니다.",
+    "channelTypes": {
+      "youtube": "YouTube",
+      "blog": "Blog",
+      "other": "Other Creative Projects"
+    },
+    "aboutTitle": "아이디어를 떠올리는 데서 멈추지 않고, 직접 만들고 실행하며 답을 찾아갑니다.",
+    "activities": [
+      {
+        "title": "앱을 만들어 스토어에 올립니다",
+        "desc": "화면을 만드는 일부터 앱을 배포하는 일까지 직접 합니다.",
+        "skills": [
+          "Flutter",
+          "Android",
+          "iOS"
+        ]
+      },
+      {
+        "title": "화면 뒤의 서버를 다룹니다",
+        "desc": "데이터를 저장하고 서비스를 계속 움직이게 하는 일도 맡습니다.",
+        "skills": [
+          "PHP",
+          "MySQL",
+          "Linux"
+        ]
+      },
+      {
+        "title": "브라우저를 놀이터로 씁니다",
+        "desc": "주소만 열면 바로 쓰는 도구와 게임을 만듭니다.",
+        "skills": [
+          "JavaScript"
+        ]
+      },
+      {
+        "title": "AI와 함께 만듭니다",
+        "desc": "개발부터 글, 영상, 음악 제작까지 AI를 도구로 씁니다.",
+        "skills": [
+          "AI-assisted Development"
+        ]
+      }
+    ],
+    "contact": "문의",
+    "backToAll": "모든 프로젝트",
+    "category": "분류",
+    "status": "상태",
+    "toc": "목차",
+    "screenAlt": "{name} 화면",
+    "footerSections": "둘러보기"
   }
 }

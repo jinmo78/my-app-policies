@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import { Archivo, Noto_Sans_KR } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import { getAllApps, getAppLink } from "@/lib/apps";
+import { getAllApps } from "@/lib/apps";
+import { getNavKey } from "@/lib/catalog";
 import { getDictionary } from "@/lib/dictionary";
-import { isLocale, locales, type Locale } from "@/lib/i18n";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
-import SiteNav from "@/components/SiteNav";
+import { isLocale, locales } from "@/lib/i18n";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+
+const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display" });
+const body = Noto_Sans_KR({ subsets: ["latin"], variable: "--font-body", preload: false });
 
 type Props = {
   children: React.ReactNode;
@@ -27,68 +32,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LangLayout({ children, params }: Props) {
-  const { lang: langParam } = await params;
-  if (!isLocale(langParam)) notFound();
-  const lang = langParam as Locale;
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
   const dict = getDictionary(lang);
-  const apps = getAllApps(lang);
-  const base = `/${lang}`;
+  const navByApp = Object.fromEntries(getAllApps(lang).map((app) => [app.id, getNavKey(app)]));
 
   return (
-    <html lang={lang}>
+    <html lang={lang} className={`${display.variable} ${body.variable}`} data-scroll-behavior="smooth">
       <body>
-        <header className="header">
-          <div className="container header-container">
-            <a href={base} className="logo">
-              <span>🚀</span> John.k
-            </a>
-            <div className="header-right">
-              <SiteNav
-                base={base}
-                homeLabel={dict.nav.home}
-                appsLabel={dict.nav.apps}
-                closeLabel={dict.nav.close}
-                apps={apps.map((app) => ({
-                  id: app.id,
-                  name: app.name,
-                  icon: app.icon,
-                  ...getAppLink(app, base),
-                }))}
-              />
-              <LanguageSwitcher lang={lang} labels={dict.lang} />
-            </div>
-          </div>
-        </header>
-
+        <a href="#main" className="skip-link">
+          {dict.site.skip}
+        </a>
+        <SiteHeader
+          lang={lang}
+          nav={dict.site.nav}
+          navByApp={navByApp}
+          langNames={dict.lang}
+          labels={{
+            open: dict.site.menuOpen,
+            close: dict.site.menuClose,
+            nav: dict.site.navLabel,
+            lang: dict.site.langLabel,
+          }}
+        />
         {children}
-
-        <footer className="footer">
-          <div className="container">
-            <div className="footer-apps">
-              <h4>{dict.footer.apps}</h4>
-              <nav className="footer-app-icons" aria-label={dict.footer.apps}>
-                {apps.map((app) => {
-                  const link = getAppLink(app, base);
-                  return (
-                  <a
-                    key={app.id}
-                    href={link.href}
-                    {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="footer-app-icon"
-                    title={app.name}
-                    aria-label={app.name}
-                  >
-                    <span aria-hidden="true">{app.icon}</span>
-                  </a>
-                  );
-                })}
-              </nav>
-            </div>
-            <div className="footer-bottom">
-              <p>&copy; 2026 John.k. {dict.footer.rights}</p>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter lang={lang} />
       </body>
     </html>
   );
