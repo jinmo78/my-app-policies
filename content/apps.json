@@ -232,5 +232,327 @@
         { "title": "A voice in some tracks", "desc": "Some tracks include the operator’s voice." }
       ]
     }
+  },
+  {
+    "id": "issue-blog",
+    "name": "이슈 블로그 자동화",
+    "released": true,
+    "icon": "📰",
+    "slogan": "이슈 선정부터 검수까지 처리하는 블로그 제작 도구",
+    "serviceUrl": "https://uncletrue.tistory.com/",
+    "desc": "이슈 선정부터 초안, 삽화, 검수까지 처리하는 블로그 제작 도구입니다.\n결과물은 티스토리 블로그 「엉클트루」에서 볼 수 있습니다.\n개인 개발자 John.k가 운영합니다.",
+    "glowClass": "app1Glow",
+    "operator": "John.k",
+    "supportEmail": "ilovejs97@gmail.com",
+    "policies": false,
+    "features": [
+      { "title": "선정부터 검수까지", "desc": "이슈 선정, 초안, 삽화, 검수를 한 흐름으로 처리합니다." },
+      { "title": "엉클트루 블로그", "desc": "생활 이슈를 3줄 요약과 함께 정리한 글을 읽을 수 있습니다." }
+    ],
+    "en": {
+      "name": "Issue Blog Automation",
+      "slogan": "A blog production tool, from topic to review",
+      "desc": "A tool that handles topic selection, drafting, illustrations, and review for a blog.\nSee the results on the Tistory blog “엉클트루” (in Korean).\nOperated by John.k.",
+      "features": [
+        { "title": "From topic to review", "desc": "Topic selection, drafts, illustrations, and review in one flow." },
+        { "title": "The blog", "desc": "Read everyday issues explained, each with a three-line summary." }
+      ]
+    }
+  },
+  {
+    "id": "tech-blog-studio",
+    "name": "기술 블로그 스튜디오",
+    "released": true,
+    "icon": "🧑‍💻",
+    "slogan": "여러 AI 에이전트가 역할을 나눠 기술 글을 만드는 도구",
+    "serviceUrl": "https://truelab-dev.tistory.com/",
+    "desc": "여러 AI 에이전트가 역할을 나눠 기술 글을 만드는 도구입니다.\n결과물은 티스토리 블로그 「엉클트루의 AI 개발 노트」에서 볼 수 있습니다.\n개인 개발자 John.k가 운영합니다.",
+    "glowClass": "app2Glow",
+    "operator": "John.k",
+    "supportEmail": "ilovejs97@gmail.com",
+    "policies": false,
+    "features": [
+      { "title": "역할을 나눈 AI 에이전트", "desc": "개발자 한 명과 여러 AI 에이전트가 함께 글을 만듭니다." },
+      { "title": "엉클트루의 AI 개발 노트", "desc": "웹 개발 문제 해결, AI 도구, 1인 개발 이야기를 읽을 수 있습니다." }
+    ],
+    "en": {
+      "name": "Tech Blog Studio",
+      "slogan": "AI agents share the work of writing tech articles",
+      "desc": "A tool where several AI agents take different roles to produce tech articles.\nSee the results on the Tistory blog “엉클트루의 AI 개발 노트” (in Korean).\nOperated by John.k.",
+      "features": [
+        { "title": "Agents with roles", "desc": "One developer and several AI agents write together." },
+        { "title": "The blog", "desc": "Read about web troubleshooting, AI tools, and solo development." }
+      ]
+    }
+  },
+  {
+    "id": "night-margin",
+    "name": "밤의 여백",
+    "released": true,
+    "icon": "🌙",
+    "slogan": "고전의 한 문장을 짧고 차분하게 전하는 유튜브 채널",
+    "serviceUrl": "https://www.youtube.com/@nightmargin_kr",
+    "desc": "고전을 소재로 영상을 만드는 유튜브 채널이자 제작 자동화 프로젝트입니다.\n스토아 철학, 쇼펜하우어와 니체, 장자와 채근담의 문장을 오늘의 일과 인간관계에 비추어 전합니다.\n내레이션은 AI 음성으로 만듭니다. 개인 개발자 John.k가 운영합니다.",
+    "glowClass": "app3Glow",
+    "operator": "John.k",
+    "supportEmail": "ilovejs97@gmail.com",
+    "policies": false,
+    "features": [
+      { "title": "고전 쇼츠", "desc": "하루를 정리하는 짧은 문장을 쇼츠로 전합니다." },
+      { "title": "AI 내레이션", "desc": "채널의 내레이션은 AI 음성으로 만듭니다." }
+    ],
+    "en": {
+      "name": "Night Margin",
+      "slogan": "A calm YouTube channel on lines from the classics",
+      "desc": "A YouTube channel about the classics, and a project that automates its video production.\nIt relates lines from the Stoics, Schopenhauer, Nietzsche, Zhuangzi, and the Caigentan to work and relationships today.\nNarration uses an AI voice. Operated by John.k.",
+      "features": [
+        { "title": "Classics in Shorts", "desc": "Short lines to close the day." },
+        { "title": "AI narration", "desc": "The channel’s narration is made with an AI voice." }
+      ]
+    }
+  },
+  {
+    "id": "music-video-studio",
+    "name": "뮤직비디오 스튜디오",
+    "released": true,
+    "icon": "🎬",
+    "slogan": "음원, 가사, 이미지로 가사 영상을 만드는 렌더링 도구",
+    "serviceUrl": "https://www.youtube.com/@letter_to_human",
+    "desc": "음원, 가사, 이미지를 넣어 가사 영상을 만드는 렌더링 도구입니다.\n결과물은 유튜브 채널 「사람의 편지」에서 볼 수 있습니다.\n개인 개발자 John.k가 운영합니다.",
+    "glowClass": "app4Glow",
+    "operator": "John.k",
+    "supportEmail": "ilovejs97@gmail.com",
+    "policies": false,
+    "features": [
+      { "title": "가사 영상 렌더링", "desc": "음원, 가사, 이미지를 합쳐 영상으로 만듭니다." },
+      { "title": "사람의 편지", "desc": "위로와 희망을 노래하는 창작곡 채널입니다." }
+    ],
+    "en": {
+      "name": "Music Video Studio",
+      "slogan": "Renders lyric videos from audio, lyrics, and images",
+      "desc": "A rendering tool that turns audio, lyrics, and images into lyric videos.\nSee the results on the YouTube channel “사람의 편지”.\nOperated by John.k.",
+      "features": [
+        { "title": "Lyric video rendering", "desc": "Combines audio, lyrics, and images into a video." },
+        { "title": "The channel", "desc": "Original songs of comfort and hope." }
+      ]
+    }
+  },
+  {
+    "id": "neunggok5",
+    "name": "능곡5구역 재개발",
+    "released": true,
+    "icon": "🏗️",
+    "slogan": "공개 자료로 정리한 재개발 정보 사이트",
+    "serviceUrl": "https://n5.johnk.co.kr/",
+    "desc": "고양시 덕양구 토당동 능곡5구역 재개발 정보를 모은 안내 사이트입니다.\n시 공개 자료와 언론 보도를 바탕으로 사업 개요, 입지, 추진 단계를 정리했습니다.\n개인 개발자 John.k가 운영합니다.",
+    "glowClass": "app5Glow",
+    "operator": "John.k",
+    "supportEmail": "ilovejs97@gmail.com",
+    "policies": false,
+    "features": [
+      { "title": "사업 한눈에 보기", "desc": "사업 개요, 세대 구성, 입지, 추진 단계를 한 페이지에서 봅니다." },
+      { "title": "근거 표시", "desc": "핵심 내용에 언론 보도와 공공기관 자료 출처를 함께 적었습니다." }
+    ],
+    "en": {
+      "name": "Neunggok District 5",
+      "slogan": "A redevelopment guide built from public sources",
+      "desc": "An information site on the Neunggok District 5 redevelopment in Todang-dong, Goyang.\nIt covers the project overview, location, and progress, based on city documents and press reports. In Korean.\nOperated by John.k.",
+      "features": [
+        { "title": "Project at a glance", "desc": "Overview, unit mix, location, and progress on one page." },
+        { "title": "Sources shown", "desc": "Key points cite press reports and public agency documents." }
+      ]
+    }
+  },
+  {
+    "id": "my-stocks",
+    "name": "내 주식 현황",
+    "released": true,
+    "icon": "📈",
+    "slogan": "국내·미국 보유 주식을 한눈에 보는 모바일 웹앱",
+    "serviceUrl": "https://jinmo78.github.io/my-stocks/",
+    "desc": "보유한 국내·미국 주식의 평단가, 수익률, 총자산을 한눈에 보는 모바일 웹앱입니다.\n입력한 보유 내역은 사용하는 기기의 브라우저에 저장됩니다. 시세는 10~20분 늦을 수 있습니다.\n개인 개발자 John.k가 운영합니다.",
+    "glowClass": "app6Glow",
+    "operator": "John.k",
+    "supportEmail": "ilovejs97@gmail.com",
+    "policies": false,
+    "features": [
+      { "title": "국내·미국 주식", "desc": "두 시장의 보유 종목을 한 화면에서 봅니다." },
+      { "title": "수익률과 총자산", "desc": "평단가를 바탕으로 수익률과 총자산을 보여 줍니다." },
+      { "title": "기기에 저장", "desc": "보유 내역은 이 기기의 브라우저에 저장됩니다." }
+    ],
+    "en": {
+      "name": "My Stocks",
+      "slogan": "Korean and US holdings at a glance",
+      "desc": "A mobile web app showing average cost, returns, and total assets for your Korean and US stocks.\nThe holdings you enter are saved in your device’s browser. Quotes may be 10 to 20 minutes late.\nOperated by John.k.",
+      "features": [
+        { "title": "Korean and US stocks", "desc": "See holdings from both markets on one screen." },
+        { "title": "Returns and total assets", "desc": "Calculated from your average cost." },
+        { "title": "Saved on the device", "desc": "Holdings are saved in this device’s browser." }
+      ]
+    }
+  },
+  {
+    "id": "exercise-log",
+    "name": "운동 기록",
+    "released": true,
+    "icon": "🏃",
+    "slogan": "큰 버튼으로 쉽게 쓰는 운동 시간·거리 기록 웹앱",
+    "serviceUrl": "https://jinmo78.github.io/exercise-log/",
+    "desc": "나갈 때 출발, 돌아와서 도착을 눌러 운동 시간을 기록하는 웹앱입니다.\n로그인 없이 쓰며, 기록은 사용하는 기기의 브라우저에 저장됩니다. 거리와 평균 속도를 재려면 위치 권한이 필요합니다.\n개인 개발자 John.k가 운영합니다.",
+    "glowClass": "app7Glow",
+    "operator": "John.k",
+    "supportEmail": "ilovejs97@gmail.com",
+    "policies": false,
+    "features": [
+      { "title": "출발과 도착", "desc": "큰 버튼 두 개로 걷기와 달리기 시간을 기록합니다." },
+      { "title": "거리와 평균 속도", "desc": "휴대폰 GPS로 거리와 평균 속도를 계산합니다." },
+      { "title": "로그인 없음", "desc": "가입하지 않고 바로 쓸 수 있습니다." }
+    ],
+    "en": {
+      "name": "Exercise Log",
+      "slogan": "Track workout time and distance with big buttons",
+      "desc": "A web app that times your workout: tap Start when you leave and Arrive when you return.\nNo sign-in. Records are saved in your device’s browser. Distance and average speed need location permission.\nOperated by John.k.",
+      "features": [
+        { "title": "Start and arrive", "desc": "Two big buttons time your walk or run." },
+        { "title": "Distance and speed", "desc": "Calculated with your phone’s GPS." },
+        { "title": "No sign-in", "desc": "Use it right away without an account." }
+      ]
+    }
+  },
+  {
+    "id": "three-kingdoms",
+    "name": "삼국지: 무장편성록",
+    "released": true,
+    "icon": "⚔️",
+    "slogan": "장수로 부대를 짜는 덱빌딩 전략 웹게임",
+    "serviceUrl": "https://jinmo78.github.io/ThreeKingdoms/",
+    "desc": "삼국지 장수를 모아 6인 부대를 짜고, 시너지와 연쇄 전법으로 싸우는 덱빌딩 전략 웹게임입니다.\n진행 상황은 브라우저에 자동으로 저장됩니다.\n개인 개발자 John.k가 운영합니다.",
+    "glowClass": "app8Glow",
+    "operator": "John.k",
+    "supportEmail": "ilovejs97@gmail.com",
+    "policies": false,
+    "features": [
+      { "title": "6인 부대 편성", "desc": "주장, 부장, 참모, 보좌를 조합해 부대를 만듭니다." },
+      { "title": "시너지와 연쇄 전법", "desc": "세력, 병과, 인연을 맞춰 전법을 이어 갑니다." },
+      { "title": "캠페인", "desc": "황건적의 난부터 적벽대전까지 싸웁니다." }
+    ],
+    "en": {
+      "name": "Three Kingdoms: Oath & Banner",
+      "slogan": "A deck-building strategy web game",
+      "desc": "Collect Three Kingdoms generals, build a six-member unit, and fight with synergies and chained tactics.\nProgress is saved automatically in your browser.\nOperated by John.k.",
+      "features": [
+        { "title": "Six-member units", "desc": "Combine a commander, deputies, a strategist, and aides." },
+        { "title": "Synergies and chains", "desc": "Match factions, troop types, and bonds to chain tactics." },
+        { "title": "Campaign", "desc": "Fight from the Yellow Turban Rebellion to Red Cliffs." }
+      ]
+    }
+  },
+  {
+    "id": "marble-runner-3d",
+    "name": "Marble Runner 3D",
+    "released": true,
+    "icon": "🔮",
+    "slogan": "기울기로 조종하는 3D 볼 롤러 웹게임",
+    "serviceUrl": "https://jinmo78.github.io/marble-runner-3d/",
+    "desc": "네온 트랙에서 공을 굴리는 3D 아케이드 웹게임입니다.\n설치 없이 브라우저에서 바로 즐길 수 있고, 휴대폰에서는 기울기나 터치로 조종합니다.\n개인 개발자 John.k가 운영합니다.",
+    "glowClass": "app1Glow",
+    "operator": "John.k",
+    "supportEmail": "ilovejs97@gmail.com",
+    "policies": false,
+    "features": [
+      { "title": "스테이지 모드", "desc": "5개 트랙에 차례로 도전합니다." },
+      { "title": "타임어택", "desc": "트랙을 골라 최고 기록에 도전합니다." },
+      { "title": "무한 모드", "desc": "끝없이 달리며 최고 거리에 도전합니다." }
+    ],
+    "en": {
+      "name": "Marble Runner 3D",
+      "slogan": "A 3D ball-rolling web game you steer by tilting",
+      "desc": "A 3D arcade web game where you roll a ball along neon tracks.\nPlay in the browser with no install. On a phone, steer by tilt or touch.\nOperated by John.k.",
+      "features": [
+        { "title": "Stage mode", "desc": "Take on five tracks in order." },
+        { "title": "Time attack", "desc": "Pick a track and chase your best time." },
+        { "title": "Endless mode", "desc": "Keep rolling for your longest distance." }
+      ]
+    }
+  },
+  {
+    "id": "stat-eleven",
+    "name": "Stat Eleven",
+    "released": true,
+    "icon": "⚽",
+    "slogan": "경기를 1분 단위로 계산하는 축구 매니지먼트",
+    "serviceUrl": "https://jinmo78.github.io/StatEleven/",
+    "desc": "선수를 스카우트하고 육성하며, 전술을 짜서 승부하는 축구 매니지먼트 웹게임입니다.\n90분 경기를 1분 단위로 계산해 텍스트 중계로 보여 줍니다.\n개인 개발자 John.k가 운영합니다.",
+    "glowClass": "app2Glow",
+    "operator": "John.k",
+    "supportEmail": "ilovejs97@gmail.com",
+    "policies": false,
+    "features": [
+      { "title": "스카우트와 육성", "desc": "선수를 영입하고 키워 팀을 만듭니다." },
+      { "title": "전술 설계", "desc": "포메이션과 압박, 빌드업, 템포를 정합니다." },
+      { "title": "90분 텍스트 중계", "desc": "1분 단위로 계산한 경기를 글로 따라갑니다." }
+    ],
+    "en": {
+      "name": "Stat Eleven",
+      "slogan": "Football management, simulated minute by minute",
+      "desc": "A football management web game: scout and develop players, then set your tactics.\nEach 90-minute match is simulated minute by minute and shown as text commentary.\nOperated by John.k.",
+      "features": [
+        { "title": "Scout and develop", "desc": "Sign players and build your team." },
+        { "title": "Set tactics", "desc": "Choose formation, pressing, build-up, and tempo." },
+        { "title": "Text commentary", "desc": "Follow each match minute by minute." }
+      ]
+    }
+  },
+  {
+    "id": "gumson95",
+    "name": "금손95 재고관리",
+    "released": false,
+    "private": true,
+    "icon": "📦",
+    "slogan": "의료기기 재고와 주문을 관리하는 업무 시스템",
+    "desc": "의료기기 재고, 입출고, 주문, 거래처를 관리하는 업무 시스템입니다.\n업무용이라 공개 링크는 제공하지 않습니다.\n개인 개발자 John.k가 만들었습니다.",
+    "glowClass": "app3Glow",
+    "operator": "John.k",
+    "supportEmail": "ilovejs97@gmail.com",
+    "policies": false,
+    "features": [
+      { "title": "재고·입출고", "desc": "의료기기 재고와 입출고를 관리합니다." },
+      { "title": "주문·거래처", "desc": "주문과 거래처를 함께 관리합니다." }
+    ],
+    "en": {
+      "name": "Geumson95 Inventory",
+      "slogan": "Inventory and order management for medical devices",
+      "desc": "A business system for managing medical device inventory, stock movements, orders, and clients.\nIt is for business use, so there is no public link.\nBuilt by John.k.",
+      "features": [
+        { "title": "Inventory", "desc": "Manage medical device stock and its movements." },
+        { "title": "Orders and clients", "desc": "Manage orders and clients together." }
+      ]
+    }
+  },
+  {
+    "id": "health-coach",
+    "name": "HealthCoach",
+    "released": false,
+    "private": true,
+    "icon": "💪",
+    "slogan": "목표 날짜에 맞춰 식단과 운동을 관리하는 앱",
+    "desc": "목표 날짜에 맞춰 식단과 운동을 관리하는 앱입니다.\n개인용이라 공개 링크는 제공하지 않습니다.\n개인 개발자 John.k가 만들었습니다.",
+    "glowClass": "app4Glow",
+    "operator": "John.k",
+    "supportEmail": "ilovejs97@gmail.com",
+    "policies": false,
+    "features": [
+      { "title": "목표 날짜", "desc": "정한 날짜에 맞춰 목표를 관리합니다." },
+      { "title": "식단과 운동", "desc": "식단과 운동을 함께 관리합니다." }
+    ],
+    "en": {
+      "name": "HealthCoach",
+      "slogan": "Plan meals and workouts toward a target date",
+      "desc": "An app for managing meals and workouts toward a target date.\nIt is for personal use, so there is no public link.\nBuilt by John.k.",
+      "features": [
+        { "title": "Target date", "desc": "Manage your goal against a set date." },
+        { "title": "Meals and workouts", "desc": "Manage both together." }
+      ]
+    }
   }
 ]

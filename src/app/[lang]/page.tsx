@@ -52,7 +52,9 @@ export default async function Home({ params }: Props) {
                     >
                       {app.released
                         ? dict.home.released
-                        : dict.home.comingSoon}
+                        : app.private
+                          ? dict.home.private
+                          : dict.home.comingSoon}
                     </span>
                   </div>
                   <span className={styles.appSlogan}>{app.slogan}</span>

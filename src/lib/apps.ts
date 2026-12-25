@@ -24,6 +24,7 @@ export interface AppConfigRaw {
   desc: string;
   features: AppFeature[];
   released?: boolean;
+  private?: boolean;
   appStoreUrl?: string;
   playStoreUrl?: string;
   serviceUrl?: string;
@@ -71,6 +72,12 @@ export function localizeApp(app: AppConfigRaw, locale: Locale): AppConfig {
 
 const releasedOrder = ["lumi", "my-scrap", "insquare", "frequency"];
 
+// 목록에 없는 앱은 apps.json 순서대로 뒤에 둔다.
+function releasedRank(id: string): number {
+  const index = releasedOrder.indexOf(id);
+  return index === -1 ? releasedOrder.length : index;
+}
+
 export function getAllApps(locale: Locale = "ko"): AppConfig[] {
   return getAllAppsRaw()
     .map((app) => localizeApp(app, locale))
@@ -78,7 +85,7 @@ export function getAllApps(locale: Locale = "ko"): AppConfig[] {
       const releasedDiff = Number(!!b.released) - Number(!!a.released);
       if (releasedDiff !== 0) return releasedDiff;
       if (!a.released) return 0;
-      return releasedOrder.indexOf(a.id) - releasedOrder.indexOf(b.id);
+      return releasedRank(a.id) - releasedRank(b.id);
     });
 }
 
